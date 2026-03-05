@@ -1,0 +1,1035 @@
+/* =========================
+   Base
+   ========================= */
+:root {
+	--green: #01a54e;
+	--blue: #0494d7;
+	--orange: #e49732;
+	--black: #000000;
+	--white: #ffffff;
+}
+
+body, html {
+	font-family: 'Open Sans', sans-serif;
+	text-rendering: optimizeLegibility !important;
+	-webkit-font-smoothing: antialiased !important;
+	color: #333;
+}
+
+h1 {
+}
+
+h1 strong {
+	font-weight: 900;
+}
+
+h2 {
+	line-height: 20px;
+	margin: 0 0 20px 0;
+	font-size: 36px;
+	font-weight: 300;
+	color: #666; /* luego lo pisamos a negro en .section-title h2 */
+}
+
+h3 {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+h4 {
+	color: #666;
+	font-size: 20px;
+}
+
+h5 {
+	text-transform: uppercase;
+	font-weight: 700;
+	line-height: 20px;
+}
+
+p {
+	font-family: 'Open Sans', sans-serif;
+	color: #888;
+	line-height: 24px;
+}
+
+a {
+	color: var(--green);
+}
+
+	a:hover, a:focus {
+		text-decoration: none;
+		color: #222;
+	}
+
+.clearfix:after {
+	visibility: hidden;
+	display: block;
+	font-size: 0;
+	content: " ";
+	clear: both;
+	height: 0;
+}
+
+.clearfix {
+	display: block;
+}
+
+ul, ol {
+	padding: 0;
+	list-style: none;
+}
+
+hr {
+	height: 2px;
+	width: 60px;
+	background: var(--green);
+	position: relative;
+	border: 0;
+	margin: 30px 0 0 0; /* se centra con la regla .section-title.text-center hr */
+}
+
+/* =========================
+   Navigation (Navbar)
+   ========================= */
+#menu {
+	padding: 10px 0 !important; /* altura consistente */
+	transition: opacity .25s ease, transform .25s ease, visibility .25s ease, background-color .25s ease;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-12px);
+}
+
+#menu.navbar-default {
+	background-color: rgba(248, 248, 248, 0);
+	border-color: rgba(231, 231, 231, 0);
+}
+
+#menu a.navbar-brand {
+	font-size: 22px;
+	color: #ddd;
+	font-weight: 700;
+}
+#menu.navbar-default .navbar-nav > li > a {
+	text-transform: uppercase;
+	color: #bbbbbb;
+	font-size: 12px;
+	letter-spacing: 1px;
+}
+
+#menu.navbar-default .navbar-nav > li > a:hover {
+	color: var(--green);
+}
+
+	/* Visible luego del hero */
+#menu.on {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+	background-color: #222222 !important;
+}
+
+/* Active */
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+	color: var(--green) !important;
+	background-color: transparent;
+}
+
+.navbar-toggle {
+	border-radius: 0;
+}
+
+.navbar-default .navbar-toggle:hover,
+.navbar-default .navbar-toggle:focus {
+	background-color: var(--green);
+	border-color: var(--green);
+}
+
+.navbar-default .navbar-toggle:hover > .icon-bar {
+	background-color: #FFF;
+}
+
+/* Brand: logo + texto */
+#menu .navbar-brand {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px;
+	padding: 0 15px !important;
+	height: 60px;
+	line-height: 60px;
+}
+
+#menu .navbar-brand .brand-logo {
+	width: 60px !important;
+	height: 60px !important;
+	max-width: 60px !important;
+	max-height: 60px !important;
+	object-fit: contain;
+	display: block;
+}
+
+/* Evita que reglas globales rompan imgs */
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* =========================
+   Section Title
+   ========================= */
+.section-title {
+	padding-bottom: 50px;
+}
+
+	/* Centrar HR cuando el título está centrado */
+.section-title.text-center hr {
+	margin: 18px auto 0 auto;
+}
+
+	/* Títulos de secciones en negro */
+.section-title h2 {
+	color: #000 !important;
+}
+
+/* =========================
+   Hero / Home
+   ========================= */
+header {
+	background: url(../img/gemini1.png) no-repeat bottom center;
+	background-size: cover;
+	background-color: gray;
+	color: #cfcfcf;
+	position: relative;
+	height: 100%;
+}
+
+	/* Hero full screen */
+header#home {
+	height: 100vh !important;
+	min-height: 100vh !important;
+	background-position: center center !important;
+	background-repeat: no-repeat !important;
+	background-size: cover !important;
+	display: flex;
+	align-items: center;
+}
+
+	/* Ajuste texto hero */
+header#home .intro-text {
+		padding: 0 !important;
+		width: 100%;
+}
+
+header p {
+	color: rgba(255,255,255,0.5);
+	font-size: 18px;
+	font-weight: 300;
+	margin-bottom: 60px;
+	padding: 0 4px;
+}
+
+.intro-text {
+	position: relative;
+}
+
+.intro-text h1 {
+	font-size: 60px;
+	color: #eeeeee;
+	font-weight: 600;
+}
+
+.color {
+	color: var(--green);
+	font-weight: 700;
+}
+
+/* Ocultar texto del hero cuando aparece el navbar (si lo usás por JS) */
+header .intro-text.hide-hero-text {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity .15s ease, visibility .15s ease;
+}
+
+/* Buttons */
+.btn-default {
+	color: var(--green);
+	font-family: 'Open Sans', sans-serif;
+	background-color: transparent;
+	border: 1px solid var(--green);
+	border-radius: 4px;
+	margin: 0 8px;
+	font-size: 18px;
+	transition: all 0.5s;
+}
+
+.btn-default:hover,
+.btn-default:focus,
+.btn-default.focus,
+.btn-default:active,
+.btn-default.active {
+	background-color: var(--green);
+	border: 1px solid var(--green);
+	color: #eeeeee;
+}
+
+/* =========================
+   About Section
+   ========================= */
+#about-section {
+	padding: 100px 0;
+	background-color: #f6f6f6;
+}
+
+#about-section .about-lead {
+	font-size: 25px;
+	line-height: 1.8;
+	color: #666;
+	text-align: center;
+	margin-top: 10px;
+}
+
+.hl {
+	color: #000;
+	font-weight: 400;
+	text-decoration: none;
+}
+
+
+
+/* =========================
+   Services Section
+   ========================= */
+#services-section {
+	padding: 100px 0;
+}
+
+.space {
+	margin-top: 40px;
+}
+
+#services-section i.fa {
+	font-size: 36px;
+	margin-right: 20px;
+	color: var(--green);
+	padding-bottom: 10px;
+	display: block;
+}
+
+/* =========================
+   Works / Portfolio Section
+   ========================= */
+#works-section {
+	padding: 100px 0;
+	background-color: #f6f6f6;
+}
+
+.categories {
+	padding-bottom: 30px;
+}
+
+ul.cat li {
+	display: inline-block;
+}
+
+ol.type li {
+	display: inline-block;
+	margin-left: 20px;
+}
+
+ol.type li a {
+	color: #888;
+}
+
+ol.type li a.active,
+ol.type li a:hover {
+		color: var(--green);
+		border-bottom: 1px solid rgba(1,165,78,.30);
+		padding-bottom: 8px;
+}
+
+.isotope-item {
+	z-index: 2
+}
+
+.isotope-hidden.isotope-item {
+	z-index: 1
+}
+
+.isotope, .isotope .isotope-item {
+	-webkit-transition-duration: 0.8s;
+	-moz-transition-duration: 0.8s;
+	transition-duration: 0.8s;
+}
+
+.isotope-item {
+	margin-right: -1px;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+.isotope {
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	-webkit-transition-property: height, width;
+	-moz-transition-property: height, width;
+	transition-property: height, width;
+}
+
+.isotope .isotope-item {
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	-webkit-transition-property: -webkit-transform, opacity;
+	-moz-transition-property: -moz-transform, opacity;
+	transition-property: transform, opacity;
+}
+
+.portfolio-item {
+	margin-bottom: 30px;
+}
+
+.portfolio-item .hover-bg {
+	height: 200px;
+	overflow: hidden;
+	position: relative;
+}
+
+.hover-bg .hover-text {
+	position: absolute;
+	text-align: center;
+	margin: 0 auto;
+	color: #ffffff;
+	background: rgba(0, 0, 0, 0.66);
+	padding-top: 25%;
+	height: 100%;
+	width: 100%;
+	opacity: 0;
+	transition: all 0.5s;
+}
+
+.hover-bg .hover-text > h4 {
+	opacity: 0;
+	-webkit-transform: translateY(100%);
+	transform: translateY(100%);
+	transition: all 0.3s;
+	color: #f6f6f6;
+}
+
+.hover-bg:hover .hover-text > h4 {
+	opacity: 1;
+	-webkit-backface-visibility: hidden;
+	-webkit-transform: translateY(0);
+	transform: translateY(0);
+}
+
+.hover-bg .hover-text > i {
+	opacity: 0;
+	-webkit-transform: translateY(0);
+	transform: translateY(0);
+	transition: all 0.3s;
+}
+
+.hover-bg:hover .hover-text > i {
+	opacity: 1;
+	-webkit-backface-visibility: hidden;
+	-webkit-transform: translateY(100%);
+	transform: translateY(100%);
+}
+
+.hover-bg:hover .hover-text {
+	opacity: 1;
+}
+
+/* =========================
+   Team Section
+   ========================= */
+#team-section {
+	padding: 100px 0;
+}
+
+.section-title.center {
+	padding: 30px 0;
+}
+
+img.team-img {
+	width: 160px;
+	height: 160px;
+	border: 0;
+	transition: all 0.5s;
+	margin: 0;
+}
+
+#team-section .thumbnail {
+	background: transparent;
+	border: 0;
+}
+
+#team-section .thumbnail .caption {
+	padding: 0;
+}
+
+/* =========================
+   Contact Section
+   ========================= */
+#contact-section {
+	padding: 100px 0;
+	background-color: #f6f6f6;
+}
+
+#contact-section form {
+	padding: 30px 0;
+}
+#contact-section i.fa {
+	color: var(--green);
+	margin-right: 20px;
+}
+
+label {
+	font-size: 12px;
+	font-weight: 400;
+	font-family: 'Open Sans', sans-serif;
+	float: left;
+}
+
+#contact-section .form-control {
+	display: block;
+	width: 100%;
+	padding: 6px 12px;
+	font-size: 14px;
+	line-height: 1.42857143;
+	color: #555;
+	background-color: #fff;
+	background-image: none;
+	border: 1px solid #ccc;
+	border-radius: 2px;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+	-webkit-transition: none;
+	-o-transition: none;
+	transition: none;
+}
+
+#contact-section .form-control:focus {
+	border-color: inherit;
+	outline: 0;
+	-webkit-box-shadow: transparent;
+	box-shadow: transparent;
+}
+
+#contact-section .btn {
+	background: transparent;
+	border: 1px solid var(--green);
+	border-radius: 4px;
+	padding: 10px 20px;
+	margin-top: 20px;
+	color: var(--green);
+	font-size: 16px;
+}
+
+#contact-section .btn:hover,
+#contact-section .btn:focus {
+	background: var(--green);
+	color: #fff;
+}
+
+#contact-section .text-danger {
+	color: #cc3300;
+	text-align: left;
+}
+
+.btn:active, .btn.active {
+	background-image: none;
+	outline: 0;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+}
+
+a:focus, .btn:focus, .btn:active:focus, .btn.active:focus,
+.btn.focus, .btn:active.focus, .btn.active.focus {
+	outline: none;
+	outline-offset: none;
+}
+
+/* =========================
+   Social / Footer
+   ========================= */
+#social-section {
+	padding: 30px 0;
+	background-color: #fff;
+}
+
+#social-section .social ul li {
+	display: inline-block;
+	margin: 0 20px;
+}
+#social-section .social i.fa {
+	font-size: 24px;
+	padding: 4px 5px;
+	color: var(--green);
+	transition: all 0.5s;
+}
+#social-section .social i.fa:hover {
+	color: #666;
+}
+
+#footer {
+	background-color: #222222;
+	color: #777;
+	padding: 15px 0 10px 0;
+}
+
+#footer p {
+	font-size: 13px;
+	margin-top: 10px;
+}
+
+#footer a {
+	color: #aaa;
+}
+
+#footer a:hover, #footer a:focus {
+	text-decoration: none;
+	color: var(--green);
+}
+
+/* =========================
+   One screen per section (optional)
+   ========================= */
+#about-section,
+#services-section,
+#works-section,
+#team-section,
+#contact-section {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+}
+
+#about-section .container,
+#services-section .container,
+#works-section .container,
+#team-section .container,
+#contact-section .container {
+	width: 100%;
+}
+
+#about-section, #services-section, #works-section, #team-section, #contact-section {
+	scroll-margin-top: 80px;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width: 768px) {
+	.content {
+		padding: 40% 0 0;
+	}
+}
+
+@media (max-width: 603px) {
+	#menu.navbar-default {
+		background-color: rgba(0, 0, 0, 0.7);
+	}
+
+	label {
+		float: none !important
+	}
+
+	.hover-bg .hover-text {
+		padding: 15% 10%;
+	}
+}
+#about-section .value-card {
+	padding: 26px 18px; /* antes 18px 16px */
+}
+
+#about-section .value-card p {
+	opacity: .95;
+}
+#about-section .about-lead {
+	color: #555;
+}
+
+/* Franja verde full width */
+#about-section .about-band {
+	background: #01a54e;
+	padding: 26px 0;
+	margin-top: 40px; /* separa del texto */
+}
+
+/* Contenido dentro de la franja */
+#about-section .value-item {
+	text-align: center;
+	padding: 10px 14px;
+}
+
+#about-section .value-item h4 {
+	color: #fff !important;
+	margin: 0 0 10px;
+	font-weight: 700;
+}
+
+#about-section .value-item p {
+	color: rgba(255,255,255,.92) !important;
+	margin: 0;
+}
+
+
+
+#about-section .about-lead {
+	max-width: 1200px; /* ancho cómodo de lectura */
+	margin: 14px auto; /* separa párrafos y centra */
+	font-size: 23px; /* un poco más “landing” */
+	line-height: 1.9; /* buena lectura */
+	color: #555;
+	text-align: center;
+}
+
+/* resaltado en negro, sin subrayado */
+#about-section .hl {
+	color: #000;
+	font-weight: 600;
+}
+
+/* Centrar horizontalmente texto dentro de la banda verde */
+#about-section .about-band,
+#about-section .about-band .row,
+#about-section .about-band .value-item {
+	text-align: center !important;
+}
+
+	/* Asegurar que el contenido no quede “corridito” por paddings raros */
+#about-section .about-band .value-item {
+	margin: 0 auto;
+}
+
+#about-section .about-band .value-card {
+	text-align: center !important;
+}
+
+#about-section .about-band .col-sm-4 {
+	display: flex;
+	justify-content: center;
+}
+
+#about-section .about-band .value-card {
+	width: 100%;
+	max-width: 420px; /* opcional: evita que quede demasiado ancho */
+}
+
+/* Franja verde full width aunque esté dentro de .container */
+#about-section .about-band {
+	background: var(--green);
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+	padding: 26px 0;
+	margin-top: 40px;
+}
+
+header#home {
+	position: relative;
+}
+
+.scroll-down {
+	position: absolute;
+	left: 50%;
+	bottom: 26px;
+	transform: translateX(-50%);
+	width: 54px;
+	height: 54px;
+	border-radius: 999px;
+	display: grid;
+	place-items: center;
+	background: rgba(255,255,255,0.10);
+	backdrop-filter: blur(4px);
+	border: 1px solid rgba(255,255,255,0.25);
+	text-decoration: none !important;
+	z-index: 5;
+}
+
+.scroll-down svg {
+	width: 30px;
+	height: 30px;
+	fill: white; /* #01a54e */
+	filter: drop-shadow(0 0 10px rgba(255,255,255,0.85)) drop-shadow(0 0 18px rgba(255,255,255,0.55));
+}
+
+.scroll-down:hover {
+	transform: translateX(-50%) translateY(-2px);
+	border-color: rgba(255,255,255,0.45);
+}
+
+/* ===== FIX: About layout (la franja verde va abajo de Compromiso/Equipo/Raíces) ===== */
+
+/* El about NO puede ser flex si querés un flujo normal */
+#about-section {
+	display: block !important;
+	align-items: initial !important;
+}
+
+	/* La banda verde se comporta como bloque y queda debajo */
+#about-section .about-band {
+	display: block !important;
+	clear: both;
+	position: relative;
+	margin-top: 40px !important;
+}
+
+	/* Si estabas usando value-card dentro de la banda, que no “pinten” arriba */
+#about-section .value-card {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+	/* El verde SOLO en la banda */
+#about-section .about-band {
+	background: var(--green) !important;
+	width: 100vw;
+	margin-left: calc(50% - 50vw) !important;
+	margin-right: calc(50% - 50vw) !important;
+	padding: 26px 0 !important;
+}
+
+		/* Centrado y color de textos dentro de la banda */
+#about-section .about-band h4,
+#about-section .about-band p {
+	color: #fff !important;
+	text-align: center !important;
+}
+
+/* Layout vertical para repartir el espacio en About */
+
+
+#about-section .container {
+	flex: 0 0 auto;
+}
+
+
+
+#about-section {
+	padding-bottom: 60px;
+}
+
+/* ===== FIX DEFINITIVO: bajar la franja verde ===== */
+
+/* Evitar mezclas de layout: About como bloque normal */
+#about-section {
+	display: block !important;
+	min-height: 100vh !important; /* mantiene 1 pantalla */
+	padding: 100px 0 80px !important;
+}
+
+	/* Bajar la franja verde (más abajo) */
+#about-section .about-band {
+	margin-top: 140px !important; /* probá 120–200 */
+}
+
+	/* IMPORTANTE: anula el margin-top:auto que tenías */
+#about-section .about-band {
+	margin-top: 140px !important;
+}
+
+/* About tipo slide: franja al fondo del viewport */
+#about-section {
+	display: flex !important;
+	flex-direction: column;
+	min-height: 100vh !important;
+	padding: 100px 0 0 !important;
+}
+
+#about-section .about-band {
+	margin-top: auto !important;
+}
+
+/* ===== Forzar franja verde al fondo del About ===== */
+#about-section {
+	position: relative !important;
+	min-height: 100vh !important;
+	display: block !important;
+	padding-bottom: 220px !important; /* reserva espacio para que NO se superponga */
+}
+
+	/* La franja va pegada abajo */
+#about-section .about-band {
+	position: absolute !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	margin: 0 !important;
+	width: 100vw !important;
+	margin-left: calc(50% - 50vw) !important;
+	margin-right: calc(50% - 50vw) !important;
+}
+
+	/* Subir la franja verde (ajustable) */
+#about-section .about-band {
+	bottom: 150px !important; /* probá 40px, 60px, 100px */
+}
+
+/* Ajustar la reserva para que no se superponga */
+#about-section {
+	padding-bottom: 200px !important; /* debe ser >= altura banda + bottom */
+}
+
+	/* Bajar el bloque de texto entre el título y la franja */
+#about-section .about-text {
+	margin-top: 70px; /* ajustá: 40–120 */
+}
+
+	/* Bajar el primer párrafo (empuja todo el bloque) */
+#about-section .about-lead:first-of-type {
+	margin-top: 90px !important; /* ajustá 40–120 */
+}
+
+/* Servicios: grid y cards */
+#services-section {
+	background: #fff;
+	padding: 100px 0;
+}
+
+#services-section .section-title.text-center {
+	margin-bottom: 35px;
+}
+
+.services-grid {
+	margin-top: 10px;
+}
+
+.service-card {
+	border: 1px solid rgba(0,0,0,.08);
+	border-radius: 14px;
+	overflow: hidden;
+	background: #fff;
+	box-shadow: 0 10px 25px rgba(0,0,0,.06);
+	margin-bottom: 24px;
+	transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.service-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 16px 34px rgba(0,0,0,.10);
+	border-color: rgba(1,165,78,.25);
+}
+
+.service-img {
+	width: 100%;
+	height: 190px;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+}
+
+.service-body {
+	padding: 18px 18px 20px;
+	text-align: center;
+}
+
+.service-body h4 {
+	color: #000 !important;
+	margin: 4px 0 10px;
+	font-weight: 700;
+}
+
+.service-body p {
+	margin: 0;
+	color: #666;
+	line-height: 1.7;
+}
+
+.service-card:hover {
+	border-color: rgba(1,165,78,.35);
+	box-shadow: 0 18px 40px rgba(0,0,0,.12);
+}
+
+.service-img {
+	object-position: center;
+}
+
+/* Caldén full-screen detrás de TODO el About (texto + franja verde) */
+#about-section {
+	position: relative;
+	overflow: hidden;
+}
+
+	/* Imagen de fondo */
+#about-section::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("/img/calden.png") no-repeat center center;
+	background-size: cover; /* ocupa toda la sección */
+	opacity: .30; /* ajustá 0.06–0.14 */
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* Flecha reutilizable en secciones */
+#about-section,
+#services-section {
+	position: relative; /* para posicionar la flecha */
+}
+
+.section-scroll {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 54px;
+	height: 54px;
+	border-radius: 999px;
+	display: grid;
+	place-items: center;
+	background: rgba(255,255,255,0.10);
+	backdrop-filter: blur(4px);
+	border: 1px solid rgba(255,255,255,0.25);
+	text-decoration: none !important;
+	z-index: 5;
+}
+
+	/* Icono verde + glow blanco */
+.section-scroll svg {
+	width: 30px;
+	height: 30px;
+	fill: white;
+	filter: drop-shadow(0 0 10px rgba(255,255,255,0.85)) drop-shadow(0 0 18px rgba(255,255,255,0.55));
+}
+
+.section-scroll:hover {
+	transform: translateX(-50%) translateY(-2px);
+	border-color: rgba(255,255,255,0.45);
+}
+
+/* Ubicación específica por sección */
+#about-section .section-scroll {
+	bottom: 26px; /* si tenés franja verde abajo y queda encima, bajamos/subimos */
+}
+
+#services-section .section-scroll {
+	bottom: 60px;
+}
+
+
+#about-section .section-scroll {
+	bottom: 60px; /* ajustá según la altura real de la franja */
+}
+
+/* SOLO en Servicios: flecha verde */
+#services-section .section-scroll svg {
+	fill: var(--green) !important;
+	filter: drop-shadow(0 0 10px rgba(255,255,255,0.85)) drop-shadow(0 0 18px rgba(255,255,255,0.55));
+}
+
+/* SOLO en Servicios: círculo visible + flecha verde */
+#services-section .section-scroll {
+	background: rgba(255,255,255,.92) !important; /* círculo blanco */
+	border: 2px solid rgba(1,165,78,.35) !important;
+	box-shadow: 0 10px 25px rgba(0,0,0,.12) !important;
+}
+
+#services-section .section-scroll svg {
+	fill: var(--green) !important;
+	filter: drop-shadow(0 0 10px rgba(255,255,255,0.85)) drop-shadow(0 0 18px rgba(255,255,255,0.55));
+}
